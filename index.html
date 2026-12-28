@@ -321,12 +321,12 @@
       z-index: 2;
     }
       .env-opened .env-inner-card {
-      transform: translateY(-68%);
+      transform: translateY(-76%) translateZ(20px);
       z-index: 6;
       transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s, z-index 0s linear 0.35s;
     }
     .env-opened .env-flap-3d {
-      transform: rotateX(180deg);
+      transform: rotateX(180deg) translateZ(-20px);
       z-index: 0;
     }
 
@@ -1192,11 +1192,17 @@
     }
 
 
-    function replayEnvelope() {
-      const envelope = document.getElementById("envelope");
+      function replayEnvelope() {
+      const envBox = document.getElementById("envelope-box");
       const overlay = document.getElementById("envelope-overlay");
-      envelope.classList.remove("open");
-      overlay.classList.remove("hidden-overlay");
+      if (envBox) envBox.classList.remove("env-opened");
+      if (overlay) {
+        overlay.style.opacity = "1";
+        overlay.style.visibility = "visible";
+        overlay.style.pointerEvents = "auto";
+      }
+      document.body.style.overflow = "hidden";
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     // 5. Điều khiển nhạc nền
@@ -1394,6 +1400,24 @@
       if (e.key === "ArrowLeft") changeLightbox(-1);
       if (e.key === "ArrowRight") changeLightbox(1);
     });
+
+      // ================= TỰ ĐỘNG ĐỒNG BỘ ICON NÚT NHẠC =================
+    (function syncMusicIcon() {
+      const music = document.getElementById("bgMusic");
+      const toggleBtn = document.getElementById("music-toggle");
+      if (!music || !toggleBtn) return;
+
+      const iconPlay = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>`;
+      const iconMute = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>`;
+
+      function updateIcon() {
+        toggleBtn.innerHTML = music.paused ? iconMute : iconPlay;
+      }
+
+      music.addEventListener("play", updateIcon);
+      music.addEventListener("pause", updateIcon);
+      updateIcon();
+    })();
 
   </script>
 </body>
