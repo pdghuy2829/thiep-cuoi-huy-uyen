@@ -451,8 +451,7 @@
         <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-mocha mb-2">
           Một cuộc hẹn đặc biệt
         </p>
-        <h2 class="font-serif text-3xl sm:text-4xl uppercase tracking-[0.06em] text-espresso">
-          Ngày vui của chúng mình
+
         </h2>
       </div>
 
@@ -649,8 +648,7 @@
         <h2 class="font-script text-5xl sm:text-6xl text-espresso leading-tight">
           The love story
         </h2>
-        <p class="text-sm sm:text-base text-mocha mt-3 leading-relaxed max-w-sm mx-auto">
-          Your presence at our wedding is going to mean the world to us.
+
         </p>
       </div>
 
@@ -710,8 +708,7 @@
     <div class="max-w-lg mx-auto">
       <!-- Tiêu đề -->
       <div class="text-center mb-10">
-        <p class="text-xs uppercase tracking-[0.3em] text-mocha mb-2">Khoảnh khắc</p>
-        <h2 class="font-script text-5xl sm:text-6xl text-espresso">Album Ảnh Cưới</h2>
+        <h2 class="font-script text-5xl sm:text-6xl text-espresso">Ngày Chung Đôi</h2>
       </div>
 
       <!-- Lưới 2 cột bằng nhau (6 ảnh đầu hiện sẵn) -->
@@ -1160,6 +1157,130 @@
       extras.forEach((el) => el.classList.toggle("hidden", !isHidden));
       btn.textContent = isHidden ? "Thu gọn" : "Xem thêm ảnh";
     }
+      <!-- ================= 9. LỜI CẢM ƠN (THANK YOU) ================= -->
+  <section class="relative w-full overflow-hidden bg-espresso">
+    <!-- Ảnh nền (full chiều rộng) -->
+    <div class="relative w-full aspect-[4/5] sm:aspect-[16/10] max-h-[85vh]">
+      <img
+        src="images/thank-you.jpg"
+        alt="Cảm ơn - Gia Huy & Phương Uyên"
+        class="w-full h-full object-cover object-top block"
+        onerror="this.src='images/anh-bia.jpg'"
+      />
+
+      <!-- Lớp phủ đen mờ dần từ dưới lên để chữ trắng dễ đọc -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent"></div>
+
+      <!-- Nội dung lời cảm ơn & chữ Thank you! -->
+      <div class="absolute inset-x-0 bottom-0 px-6 pb-10 sm:pb-14 text-center text-white">
+        <p class="max-w-lg mx-auto text-sm sm:text-base leading-relaxed font-light drop-shadow-[0_1px_3px_rgba(0,0,0,0.6)]">
+          Cảm ơn bạn đã dành những tình cảm tốt đẹp cho chúng mình. Được đón bạn trong ngày vui này là niềm hạnh phúc lớn lao, bởi sự hiện diện của bạn chính là món quà ý nghĩa nhất đối với chúng mình.
+        </p>
+        <h2 class="font-script text-5xl sm:text-7xl mt-4 leading-none drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">
+          Thank you!
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LIGHTBOX XEM ẢNH FULL MÀN HÌNH ================= -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-[9999] hidden bg-black/95 flex items-center justify-center p-2 sm:p-6 select-none"
+    onclick="closeLightbox(event)"
+  >
+    <!-- Nút đóng -->
+    <button
+      type="button"
+      aria-label="Đóng"
+      onclick="closeLightbox()"
+      class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl leading-none flex items-center justify-center transition"
+    >
+      &times;
+    </button>
+
+    <!-- Nút ảnh trước -->
+    <button
+      type="button"
+      aria-label="Ảnh trước"
+      onclick="changeLightbox(-1, event)"
+      class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-3xl leading-none flex items-center justify-center transition"
+    >
+      &#8249;
+    </button>
+
+    <!-- Ảnh full màn hình -->
+    <img
+      id="lightbox-img"
+      src=""
+      alt="Ảnh cưới full màn hình"
+      class="max-w-[96vw] max-h-[90vh] object-contain rounded shadow-2xl"
+      onclick="event.stopPropagation()"
+    />
+
+    <!-- Nút ảnh sau -->
+    <button
+      type="button"
+      aria-label="Ảnh sau"
+      onclick="changeLightbox(1, event)"
+      class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-3xl leading-none flex items-center justify-center transition"
+    >
+      &#8250;
+    </button>
+
+    <!-- Bộ đếm số thứ tự ảnh -->
+    <div
+      id="lightbox-counter"
+      class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/80 text-xs tracking-[0.2em]"
+    >
+      1 / 18
+    </div>
+  </div>
+    // ================= LIGHTBOX FULL MÀN HÌNH =================
+    const albumImages = Array.from({ length: 18 }, (_, i) => `images/album-${i + 1}.jpg`);
+    let currentLightboxIndex = 0;
+
+    function openLightbox(src) {
+      const box = document.getElementById("lightbox");
+      const img = document.getElementById("lightbox-img");
+      const counter = document.getElementById("lightbox-counter");
+      if (!box || !img) return;
+
+      const foundIndex = albumImages.indexOf(src);
+      currentLightboxIndex = foundIndex !== -1 ? foundIndex : 0;
+
+      img.src = src;
+      if (counter) counter.textContent = `${currentLightboxIndex + 1} / ${albumImages.length}`;
+
+      box.classList.remove("hidden");
+      document.body.style.overflow = "hidden"; // Khóa cuộn nền phía sau
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target && event.target.id === "lightbox-img") return;
+      const box = document.getElementById("lightbox");
+      if (!box) return;
+      box.classList.add("hidden");
+      document.body.style.overflow = ""; // Mở lại cuộn trang
+    }
+
+    function changeLightbox(step, event) {
+      if (event) event.stopPropagation();
+      currentLightboxIndex = (currentLightboxIndex + step + albumImages.length) % albumImages.length;
+      const img = document.getElementById("lightbox-img");
+      const counter = document.getElementById("lightbox-counter");
+      if (img) img.src = albumImages[currentLightboxIndex];
+      if (counter) counter.textContent = `${currentLightboxIndex + 1} / ${albumImages.length}`;
+    }
+
+    // Hỗ trợ phím mũi tên & ESC trên máy tính
+    document.addEventListener("keydown", (e) => {
+      const box = document.getElementById("lightbox");
+      if (!box || box.classList.contains("hidden")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") changeLightbox(-1);
+      if (e.key === "ArrowRight") changeLightbox(1);
+    });
 
   </script>
 </body>
