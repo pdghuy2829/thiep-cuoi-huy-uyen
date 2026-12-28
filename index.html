@@ -239,6 +239,164 @@
         #toast-message {
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
         }
+        /* ================= HIỆU ỨNG MỞ NẮP PHONG BÌ 3D ================= */
+#envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #F7F3EC; /* Màu kem nền */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.9s ease, visibility 0.9s ease;
+  padding: 20px;
+}
+
+#envelope-overlay.hidden-overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: min(92vw, 380px);
+  height: 250px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+/* Thân phong bì */
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #E8DFD3;
+  border-radius: 6px;
+  box-shadow: 0 18px 40px rgba(62, 54, 46, 0.14);
+}
+
+/* Tấm thiệp trắng bên trong (sẽ trượt lên khi mở nắp) */
+.envelope-card {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  height: 86%;
+  background: #FFFDFA;
+  border: 1px solid #E5D9C8;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  z-index: 2;
+  will-change: transform;
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.envelope-wrapper.open .envelope-card {
+  transform: translateY(-90px);
+}
+
+/* Hai vạt chéo trước của phong bì */
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.envelope-front::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #EFE7DC;
+  clip-path: polygon(0 0, 50% 52%, 0 100%);
+}
+
+.envelope-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #EAE0D2;
+  clip-path: polygon(100% 0, 50% 52%, 100% 100%);
+}
+
+.envelope-bottom {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #F4EDE2;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  border-radius: 0 0 6px 6px;
+  pointer-events: none;
+}
+
+/* Nắp phong bì (lật mở lên trên) */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  z-index: 5;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #E4D8C7;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 4px 6px rgba(62, 54, 46, 0.08));
+}
+
+.envelope-wrapper.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Con dấu sáp vàng chứa logo H&U */
+.wax-seal {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #E6CFA3, #C2A068);
+  box-shadow: 0 6px 14px rgba(62, 54, 46, 0.22), inset 0 2px 4px rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.envelope-wrapper.open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.75);
+  pointer-events: none;
+}
+
+.tap-hint {
+  margin-top: 28px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7D6F5D;
+  animation: pulseHint 2s infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
     </style>
 </head>
 <body class="font-sans antialiased text-espresso">
@@ -254,28 +412,42 @@
     <div id="orb-1" class="parallax-orb w-72 h-72 bg-[#E6DCD0] -top-16 -left-16" aria-hidden="true"></div>
     <div id="orb-2" class="parallax-orb w-80 h-80 bg-[#DDD0C0] top-1/2 -right-24" aria-hidden="true"></div>
 
-    <!-- ==================== 1. HIỆU ỨNG MỞ THIỆP: 2 CÁNH HOA NỔI PNG TÁCH NỀN ==================== -->
-    <div id="floral-curtain" aria-hidden="true">
-        <!-- SỬA ẢNH HOA TRÁI TẠI ĐÂY: đặt file PNG tách nền vào "images/hoa-trai.png" -->
-        <div class="floral-wing floral-wing-left">
-            <img
-                src="images/hoa-trai.png"
-                onerror="this.style.display='none'"
-                alt=""
-                class="w-full h-full object-contain object-left"
-            >
-        </div>
+<!-- ================= PHONG BÌ MỞ NẮP 3D ================= -->
+<div id="envelope-overlay">
+  <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
+    <div class="envelope-body">
+      <div class="envelope-card">
+        <p style="font-size:11px; letter-spacing:0.2em; color:#9C8C78; text-transform:uppercase; margin-bottom:6px;">
+          Thiệp mời cưới
+        </p>
+        <h2 style="font-family:'Great Vibes', cursive; font-size:32px; color:#3E362E; line-height:1.2;">
+          Gia Huy &amp; Phương Uyên
+        </h2>
+        <p style="font-size:12px; color:#7D6F5D; margin-top:8px; letter-spacing:0.1em;">
+          22 – 23 . 01 . 2027
+        </p>
+      </div>
 
-        <!-- SỬA ẢNH HOA PHẢI TẠI ĐÂY: đặt file PNG tách nền vào "images/hoa-phai.png" -->
-        <div class="floral-wing floral-wing-right">
-            <img
-                src="images/hoa-phai.png"
-                onerror="this.style.display='none'"
-                alt=""
-                class="w-full h-full object-contain object-right"
-            >
-        </div>
+      <div class="envelope-front"></div>
+      <div class="envelope-bottom"></div>
+      <div class="envelope-flap"></div>
+
+      <!-- Con dấu sáp vàng gắn logo H&U -->
+      <div class="wax-seal">
+        <img
+          src="images/logo-hu.png"
+          alt="H&U"
+          style="width:44px; height:44px; object-fit:contain;"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        >
+        <span style="display:none; font-family:'Great Vibes', cursive; font-size:20px; color:#FFFDFA;">
+          H&amp;U
+        </span>
+      </div>
     </div>
+  </div>
+  <p class="tap-hint">Chạm vào con dấu để mở thiệp</p>
+</div>
 
     <!-- Nút BẬT / TẮT NHẠC nổi cố định ở góc dưới bên trái -->
     <button
@@ -1047,6 +1219,27 @@
                 rsvpForm.reset();
             });
         }
+        function openEnvelope() {
+  const envelope = document.getElementById("envelope");
+  const overlay = document.getElementById("envelope-overlay");
+  const bgMusic = document.getElementById("bgMusic");
+
+  if (!envelope || envelope.classList.contains("open")) return;
+
+  // 1. Kích hoạt mở nắp phong bì & trượt thiệp lên
+  envelope.classList.add("open");
+
+  // 2. Tự động bật nhạc nền khi khách chạm mở
+  if (bgMusic) {
+    bgMusic.play().catch(() => {});
+  }
+
+  // 3. Sau 1.6 giây thì làm mờ màn hình phong bì để lộ toàn bộ trang thiệp cưới
+  setTimeout(() => {
+    overlay.classList.add("hidden-overlay");
+  }, 1600);
+}
+
     </script>
 </body>
 </html>
