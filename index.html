@@ -911,6 +911,7 @@
       </form>
     </div>
   </section>
+  
   <!-- ================= 9. LỜI CẢM ƠN (THANK YOU) ================= -->
   <section class="relative w-full overflow-hidden bg-espresso">
     <!-- Ảnh nền (full chiều rộng) -->
@@ -937,6 +938,60 @@
     </div>
   </section>
 
+    <!-- ================= LIGHTBOX XEM ẢNH FULL MÀN HÌNH ================= -->
+  <div
+    id="lightbox"
+    class="fixed inset-0 z-[9999] hidden bg-black/95 flex items-center justify-center p-2 sm:p-6 select-none"
+    onclick="closeLightbox(event)"
+  >
+    <!-- Nút đóng -->
+    <button
+      type="button"
+      aria-label="Đóng"
+      onclick="closeLightbox()"
+      class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl leading-none flex items-center justify-center transition"
+    >
+      &times;
+    </button>
+
+    <!-- Nút ảnh trước -->
+    <button
+      type="button"
+      aria-label="Ảnh trước"
+      onclick="changeLightbox(-1, event)"
+      class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-3xl leading-none flex items-center justify-center transition"
+    >
+      &#8249;
+    </button>
+
+    <!-- Ảnh full màn hình -->
+    <img
+      id="lightbox-img"
+      src=""
+      alt="Ảnh cưới full màn hình"
+      class="max-w-[96vw] max-h-[90vh] object-contain rounded shadow-2xl"
+      onclick="event.stopPropagation()"
+    />
+
+    <!-- Nút ảnh sau -->
+    <button
+      type="button"
+      aria-label="Ảnh sau"
+      onclick="changeLightbox(1, event)"
+      class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-3xl leading-none flex items-center justify-center transition"
+    >
+      &#8250;
+    </button>
+
+    <!-- Bộ đếm số thứ tự ảnh -->
+    <div
+      id="lightbox-counter"
+      class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/80 text-xs tracking-[0.2em]"
+    >
+      1 / 18
+    </div>
+  </div>
+  
   <!-- ================= 9. CHÂN TRANG ================= -->
   <footer class="bg-cream py-14 px-6 text-center border-t border-beige/60">
     <h2 class="font-script text-4xl sm:text-5xl text-espresso">
@@ -1183,59 +1238,7 @@
       btn.textContent = isHidden ? "Thu gọn" : "Xem thêm ảnh";
     }
       
-  <!-- ================= LIGHTBOX XEM ẢNH FULL MÀN HÌNH ================= -->
-  <div
-    id="lightbox"
-    class="fixed inset-0 z-[9999] hidden bg-black/95 flex items-center justify-center p-2 sm:p-6 select-none"
-    onclick="closeLightbox(event)"
-  >
-    <!-- Nút đóng -->
-    <button
-      type="button"
-      aria-label="Đóng"
-      onclick="closeLightbox()"
-      class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl leading-none flex items-center justify-center transition"
-    >
-      &times;
-    </button>
 
-    <!-- Nút ảnh trước -->
-    <button
-      type="button"
-      aria-label="Ảnh trước"
-      onclick="changeLightbox(-1, event)"
-      class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-3xl leading-none flex items-center justify-center transition"
-    >
-      &#8249;
-    </button>
-
-    <!-- Ảnh full màn hình -->
-    <img
-      id="lightbox-img"
-      src=""
-      alt="Ảnh cưới full màn hình"
-      class="max-w-[96vw] max-h-[90vh] object-contain rounded shadow-2xl"
-      onclick="event.stopPropagation()"
-    />
-
-    <!-- Nút ảnh sau -->
-    <button
-      type="button"
-      aria-label="Ảnh sau"
-      onclick="changeLightbox(1, event)"
-      class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-3xl leading-none flex items-center justify-center transition"
-    >
-      &#8250;
-    </button>
-
-    <!-- Bộ đếm số thứ tự ảnh -->
-    <div
-      id="lightbox-counter"
-      class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/80 text-xs tracking-[0.2em]"
-    >
-      1 / 18
-    </div>
-  </div>
     // ================= LIGHTBOX FULL MÀN HÌNH =================
     const albumImages = Array.from({ length: 18 }, (_, i) => `images/album-${i + 1}.jpg`);
     let currentLightboxIndex = 0;
