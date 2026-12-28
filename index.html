@@ -1239,7 +1239,7 @@
     }
       
 
-    // ================= LIGHTBOX FULL MÀN HÌNH =================
+       // ================= LIGHTBOX FULL MÀN HÌNH =================
     const albumImages = Array.from({ length: 18 }, (_, i) => `images/album-${i + 1}.jpg`);
     let currentLightboxIndex = 0;
 
@@ -1256,7 +1256,8 @@
       if (counter) counter.textContent = `${currentLightboxIndex + 1} / ${albumImages.length}`;
 
       box.classList.remove("hidden");
-      document.body.style.overflow = "hidden"; // Khóa cuộn nền phía sau
+      box.style.display = "flex";
+      document.body.style.overflow = "hidden";
     }
 
     function closeLightbox(event) {
@@ -1264,7 +1265,8 @@
       const box = document.getElementById("lightbox");
       if (!box) return;
       box.classList.add("hidden");
-      document.body.style.overflow = ""; // Mở lại cuộn trang
+      box.style.display = "none";
+      document.body.style.overflow = "";
     }
 
     function changeLightbox(step, event) {
@@ -1276,7 +1278,6 @@
       if (counter) counter.textContent = `${currentLightboxIndex + 1} / ${albumImages.length}`;
     }
 
-    // Hỗ trợ phím mũi tên & ESC trên máy tính
     document.addEventListener("keydown", (e) => {
       const box = document.getElementById("lightbox");
       if (!box || box.classList.contains("hidden")) return;
