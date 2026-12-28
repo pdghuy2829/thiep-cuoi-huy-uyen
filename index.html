@@ -280,6 +280,104 @@
       transform: translate(-50%, 0);
       opacity: 1;
     }
+      /* ================= PHONG BÌ 3D NÂNG CẤP ================= */
+    .env-stage {
+      perspective: 1400px;
+    }
+
+    /* Chất liệu vân giấy mỹ thuật nhẹ */
+    .env-paper-texture {
+      background-color: #f3ece1;
+      background-image:
+        radial-gradient(rgba(125, 111, 93, 0.06) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.45) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    /* Khối phong bì có bóng đổ 3D nhiều lớp */
+    .env-3d-box {
+      position: relative;
+      transform-style: preserve-3d;
+      box-shadow:
+        0 30px 60px -15px rgba(62, 54, 46, 0.28),
+        0 12px 24px -8px rgba(62, 54, 46, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .env-3d-box:hover {
+      transform: translateY(-4px) rotateX(2deg);
+    }
+
+    /* Tấm thiệp bên trong trượt lên khi mở */
+    .env-inner-card {
+      position: absolute;
+      inset: 8% 6% 6% 6%;
+      background: #fffdfa;
+      border: 1px solid #dfd3c2;
+      box-shadow: 0 6px 18px rgba(62, 54, 46, 0.1);
+      transform: translateY(0);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+      z-index: 2;
+    }
+    .env-opened .env-inner-card {
+      transform: translateY(-62%);
+    }
+
+    /* Nắp tam giác trên cùng có bản lề 3D */
+    .env-flap-3d {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s linear 0.35s;
+      z-index: 5;
+      filter: drop-shadow(0 6px 10px rgba(62, 54, 46, 0.14));
+    }
+    .env-opened .env-flap-3d {
+      transform: rotateX(178deg);
+      z-index: 1;
+    }
+
+    /* Hai vạt gấp trái/phải và vạt đáy */
+    .env-pocket-left {
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      background: linear-gradient(135deg, #ede4d6 0%, #e4d8c6 100%);
+      z-index: 3;
+    }
+    .env-pocket-right {
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      background: linear-gradient(225deg, #ede4d6 0%, #e1d4c1 100%);
+      z-index: 3;
+    }
+    .env-pocket-bottom {
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      background: linear-gradient(to top, #e7dbca 0%, #f1e9dc 100%);
+      z-index: 4;
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    /* Con dấu sáp 3D nổi */
+    .wax-seal-3d {
+      background: radial-gradient(circle at 32% 30%, #e6c989 0%, #c69f54 45%, #8f6b2e 100%);
+      box-shadow:
+        0 8px 16px rgba(62, 54, 46, 0.32),
+        inset 0 2px 4px rgba(255, 245, 214, 0.7),
+        inset 0 -3px 6px rgba(92, 66, 22, 0.5);
+      transition: transform 0.3s ease, opacity 0.35s ease;
+    }
+    .wax-seal-3d:hover {
+      transform: translate(-50%, -50%) scale(1.07);
+    }
+    .env-opened .wax-seal-3d {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.8);
+      pointer-events: none;
+    }
+
   </style>
 </head>
 <body class="font-sans antialiased text-espresso bg-cream">
@@ -312,45 +410,83 @@
 
   <!-- ================= 1. PHONG BÌ MỞ NẮP 3D ================= -->
   <div id="envelope-overlay">
-    <div class="envelope-wrapper" id="envelope" onclick="openEnvelope()">
-      <div class="envelope-body">
-        <div class="envelope-card">
-          <p class="text-[11px] tracking-[0.22em] text-taupe uppercase mb-1.5">
-            Thiệp mời cưới
-          </p>
-          <h2 class="font-script text-[32px] text-espresso leading-tight">
-            Gia Huy &amp; Phương Uyên
-          </h2>
-          <p class="text-xs text-mocha mt-2 tracking-[0.12em]">
-            23 . 01 . 2027
-          </p>
-          <p class="text-[11px] text-taupe italic mt-0.5">
-            (Tức 16 tháng 12 năm Bính Ngọ)
+        <!-- Sân khấu 3D cho phong bì -->
+    <div class="env-stage w-full max-w-[360px] sm:max-w-[420px] mx-auto px-4">
+      <div
+        id="envelope-box"
+        onclick="openEnvelope()"
+        class="env-3d-box env-paper-texture w-full aspect-[4/3] rounded-[6px] cursor-pointer select-none"
+      >
+        <!-- Tấm thiệp trắng lấp ló bên trong (sẽ trượt lên khi mở) -->
+        <div class="env-inner-card flex flex-col items-center justify-center text-center p-4">
+          <div class="w-full h-full border border-[#d9c9b2]/80 flex flex-col items-center justify-center px-3">
+            <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.32em] text-mocha mb-1">
+              Save the date
+            </p>
+            <p class="font-script text-3xl sm:text-4xl text-espresso leading-tight">
+              Gia Huy &amp; Phương Uyên
+            </p>
+            <div class="w-12 h-px bg-[#c9b495] my-2"></div>
+            <p class="text-[10px] sm:text-xs tracking-[0.25em] text-mocha">
+              23 . 01 . 2027
+            </p>
+          </div>
+        </div>
+
+        <!-- Vạt gấp trái / phải / dưới tạo độ sâu gấp giấy -->
+        <div class="env-pocket-left absolute inset-0 rounded-bl-[6px] pointer-events-none"></div>
+        <div class="env-pocket-right absolute inset-0 rounded-br-[6px] pointer-events-none"></div>
+        <div class="env-pocket-bottom absolute inset-0 rounded-b-[6px] pointer-events-none"></div>
+
+        <!-- Đường chỉ vàng tinh tế ở mặt trước phong bì -->
+        <div class="absolute inset-x-4 bottom-3 z-[4] text-center pointer-events-none">
+          <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.3em] text-mocha/80">
+            Trân trọng kính mời
           </p>
         </div>
 
-        <div class="envelope-front"></div>
-        <div class="envelope-bottom"></div>
-        <div class="envelope-flap"></div>
+        <!-- Nắp tam giác trên cùng có viền vàng -->
+        <div class="env-flap-3d pointer-events-none">
+          <svg viewBox="0 0 400 200" preserveAspectRatio="none" class="w-full h-full block">
+            <defs>
+              <linearGradient id="flapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f7f1e7" />
+                <stop offset="100%" stop-color="#e8dccb" />
+              </linearGradient>
+            </defs>
+            <!-- Mặt nắp -->
+            <polygon points="0,0 400,0 200,190" fill="url(#flapGrad)" />
+            <!-- Đường viền chỉ vàng mỏng chạy dọc mép nắp -->
+            <polyline
+              points="18,12 200,174 382,12"
+              fill="none"
+              stroke="#c6a664"
+              stroke-width="1"
+              stroke-opacity="0.55"
+            />
+          </svg>
+        </div>
 
-        <!-- Con dấu sáp vàng gắn logo H&U -->
-        <div class="wax-seal">
-          <img
-            src="images/logo-hu.png"
-            alt="H&U"
-            class="w-11 h-11 object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <span
-            style="display: none;"
-            class="font-script text-[22px] text-[#FFFDFA] leading-none"
-          >
-            H&amp;U
+        <!-- Con dấu sáp dập nổi H & U ở chính giữa -->
+        <button
+          type="button"
+          aria-label="Mở thiệp cưới"
+          class="wax-seal-3d absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 z-[6] w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full flex items-center justify-center border border-[#f5e3b8]/60"
+        >
+          <span class="w-[82%] h-[82%] rounded-full border border-[#fff3d1]/50 flex items-center justify-center">
+            <span class="font-script text-xl sm:text-2xl text-[#fff8e7] drop-shadow-[0_1px_1px_rgba(80,55,15,0.6)]">
+              H&amp;U
+            </span>
           </span>
-        </div>
+        </button>
       </div>
+
+      <!-- Gợi ý nhỏ bên dưới -->
+      <p class="text-center text-[11px] uppercase tracking-[0.28em] text-mocha mt-6 animate-pulse">
+        Chạm vào dấu sáp để mở thiệp
+      </p>
     </div>
-    <p class="tap-hint">Chạm vào con dấu để mở thiệp</p>
+
   </div>
 
   <!-- ================= 2. ẢNH BÌA FULL MÀN HÌNH (HERO) ================= -->
@@ -1017,6 +1153,8 @@
 
     // 4. Mở nắp phong bì 3D + Tự động bật nhạc
     function openEnvelope() {
+      const envBox = document.getElementById("envelope-box");
+      if (envBox) envBox.classList.add("env-opened");
       const envelope = document.getElementById("envelope");
       const overlay = document.getElementById("envelope-overlay");
       if (!envelope || envelope.classList.contains("open")) return;
