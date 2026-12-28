@@ -372,10 +372,6 @@
       <h1 class="font-script text-5xl sm:text-7xl md:text-8xl leading-tight drop-shadow-md">
         Gia Huy<br />&amp;<br />Phương Uyên
       </h1>
-      <div class="w-20 h-px bg-cream/70 my-4"></div>
-      <p class="text-sm sm:text-base tracking-[0.28em] font-light text-cream/95">
-        23 . 01 . 2027
-      </p>
       <p class="text-xs sm:text-sm italic text-cream/85 mt-1.5 tracking-wide">
         (Nhằm ngày 16 tháng 12 năm Bính Ngọ)
       </p>
@@ -421,158 +417,199 @@
     </div>
   </section>
 
-  <!-- ================= 3. LỊCH THÁNG 01 / 2027 (KHOANH NGÀY 23) ================= -->
-  <section class="max-w-md mx-auto px-6 py-16">
-    <div class="bg-white/70 rounded-2xl p-6 sm:p-8 border border-beige shadow-sm text-center">
-      <p class="text-xs uppercase tracking-[0.3em] text-taupe mb-1">Tháng 01 . 2027</p>
-      <p class="text-[11px] italic text-taupe/90 mb-6">(Tháng Chạp năm Bính Ngọ)</p>
+  <!-- ================= 3. LỊCH THÁNG 01 (KHOANH TRÁI TIM NGÀY 23) ================= -->
+  <section class="max-w-md mx-auto px-6 py-16 text-center">
+    <!-- Đường kẻ ngang + 2 chiếc nhẫn lồng vào nhau -->
+    <div class="flex items-center justify-center gap-4 mb-5">
+      <div class="w-16 h-px bg-[#9C9C9C]/60"></div>
+      <svg class="w-9 h-6 text-[#555555]" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="15" cy="12" r="8" />
+        <circle cx="25" cy="12" r="8" />
+      </svg>
+      <div class="w-16 h-px bg-[#9C9C9C]/60"></div>
+    </div>
 
-      <!-- Thứ trong tuần (Thứ 2 -> Chủ nhật) -->
-      <div class="grid grid-cols-7 gap-y-3 text-center text-[11px] font-medium uppercase tracking-wider text-taupe mb-3 border-b border-beige/70 pb-3">
-        <div>T2</div>
-        <div>T3</div>
-        <div>T4</div>
-        <div>T5</div>
-        <div>T6</div>
-        <div>T7</div>
-        <div class="text-gold">CN</div>
+    <!-- Tiêu đề Tháng 01 -->
+    <h2 class="font-script text-5xl sm:text-6xl text-[#2C2C2C] mb-7">
+      Tháng 01
+    </h2>
+
+    <!-- Khung lịch trắng bo góc đổ bóng nhẹ -->
+    <div class="bg-white rounded-3xl px-5 py-7 sm:px-7 sm:py-8 shadow-[0_12px_35px_rgba(0,0,0,0.06)]">
+      <!-- Thứ trong tuần (tiếng Anh giống mẫu) -->
+      <div class="grid grid-cols-7 gap-y-4 text-center text-xs sm:text-sm font-medium text-[#555555] mb-5">
+        <div>Mon</div>
+        <div>Tue</div>
+        <div>Wed</div>
+        <div>Thu</div>
+        <div>Fri</div>
+        <div>Sat</div>
+        <div>Sun</div>
       </div>
 
       <!-- Các ngày tháng 01/2027 (01/01/2027 là Thứ Sáu) -->
-      <div class="grid grid-cols-7 gap-y-2.5 text-center text-sm text-espresso items-center">
+      <div class="grid grid-cols-7 gap-y-5 text-center text-sm sm:text-base font-medium text-[#222222] items-center">
         <div></div><div></div><div></div><div></div>
-        <div class="py-1.5">1</div>
-        <div class="py-1.5">2</div>
-        <div class="py-1.5 text-mocha">3</div>
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
 
-        <div class="py-1.5">4</div>
-        <div class="py-1.5">5</div>
-        <div class="py-1.5">6</div>
-        <div class="py-1.5">7</div>
-        <div class="py-1.5">8</div>
-        <div class="py-1.5">9</div>
-        <div class="py-1.5 text-mocha">10</div>
+        <div>4</div>
+        <div>5</div>
+        <div>6</div>
+        <div>7</div>
+        <div>8</div>
+        <div>9</div>
+        <div>10</div>
 
-        <div class="py-1.5">11</div>
-        <div class="py-1.5">12</div>
-        <div class="py-1.5">13</div>
-        <div class="py-1.5">14</div>
-        <div class="py-1.5">15</div>
-        <div class="py-1.5">16</div>
-        <div class="py-1.5 text-mocha">17</div>
+        <div>11</div>
+        <div>12</div>
+        <div>13</div>
+        <div>14</div>
+        <div>15</div>
+        <div>16</div>
+        <div>17</div>
 
-        <div class="py-1.5">18</div>
-        <div class="py-1.5">19</div>
-        <div class="py-1.5">20</div>
-        <div class="py-1.5">21</div>
-        <div class="py-1.5">22</div>
-        <!-- Khoanh tròn ngày 23 -->
-        <div class="flex items-center justify-center">
-          <span class="w-9 h-9 rounded-full bg-gold text-cream font-semibold flex items-center justify-center shadow-sm ring-2 ring-gold/40 ring-offset-2 ring-offset-white/70">
-            23
-          </span>
+        <div>18</div>
+        <div>19</div>
+        <div>20</div>
+        <div>21</div>
+        <div>22</div>
+        <!-- Ngày 23 khoanh trái tim viền hồng -->
+        <div class="relative flex items-center justify-center">
+          <svg
+            class="absolute w-11 h-11 text-[#EE6F8E] pointer-events-none"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="relative z-10 font-semibold text-[#222222] -mt-0.5">23</span>
         </div>
-        <div class="py-1.5 text-mocha">24</div>
+        <div>24</div>
 
-        <div class="py-1.5">25</div>
-        <div class="py-1.5">26</div>
-        <div class="py-1.5">27</div>
-        <div class="py-1.5">28</div>
-        <div class="py-1.5">29</div>
-        <div class="py-1.5">30</div>
-        <div class="py-1.5 text-mocha">31</div>
-      </div>
-
-      <p class="text-xs italic text-mocha mt-6 pt-4 border-t border-beige/60">
-        Thứ Bảy, ngày 23 . 01 . 2027 (16/12 Âm lịch)
-      </p>
-    </div>
-  </section>
-
-  <!-- ================= 4. ĐẾM NGƯỢC ================= -->
-  <section class="bg-sand/70 py-14 px-6 border-y border-beige/70">
-    <div class="max-w-xl mx-auto text-center">
-      <p class="text-xs uppercase tracking-[0.28em] text-taupe mb-6">
-        Đếm ngược đến ngày vui
-      </p>
-      <div class="grid grid-cols-4 gap-3 sm:gap-5">
-        <div class="bg-cream rounded-xl py-4 border border-beige shadow-sm">
-          <div id="cd-days" class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">00</div>
-          <div class="text-[11px] uppercase tracking-widest text-taupe mt-1">Ngày</div>
-        </div>
-        <div class="bg-cream rounded-xl py-4 border border-beige shadow-sm">
-          <div id="cd-hours" class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">00</div>
-          <div class="text-[11px] uppercase tracking-widest text-taupe mt-1">Giờ</div>
-        </div>
-        <div class="bg-cream rounded-xl py-4 border border-beige shadow-sm">
-          <div id="cd-minutes" class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">00</div>
-          <div class="text-[11px] uppercase tracking-widest text-taupe mt-1">Phút</div>
-        </div>
-        <div class="bg-cream rounded-xl py-4 border border-beige shadow-sm">
-          <div id="cd-seconds" class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">00</div>
-          <div class="text-[11px] uppercase tracking-widest text-taupe mt-1">Giây</div>
-        </div>
+        <div>25</div>
+        <div>26</div>
+        <div>27</div>
+        <div>28</div>
+        <div>29</div>
+        <div>30</div>
+        <div>31</div>
       </div>
     </div>
   </section>
 
-  <!-- ================= 5. TIMELINE 4 MỐC THỜI GIAN ================= -->
-  <section class="max-w-3xl mx-auto px-6 py-20">
-    <div class="text-center mb-14">
-      <p class="text-xs uppercase tracking-[0.3em] text-taupe mb-2">Lịch trình</p>
-      <h2 class="font-serif text-4xl text-espresso">Dòng Thời Gian</h2>
+    <!-- ================= 4. ĐẾM NGƯỢC (COUNTDOWN + 2 ẢNH TRÊN DƯỚI) ================= -->
+  <section class="w-full bg-cream">
+    <!-- Ảnh phía trên (full chiều ngang) -->
+    <div class="w-full overflow-hidden bg-sand">
+      <img
+        src="images/countdown-1.jpg"
+        alt="Gia Huy & Phương Uyên"
+        class="w-full aspect-[4/3] sm:aspect-[16/10] object-cover object-center block"
+        onerror="this.src='images/album-1.jpg'"
+      />
     </div>
 
-    <div class="relative">
-      <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-px bg-beige sm:-translate-x-1/2"></div>
+    <!-- Cụm chữ Countdown ở giữa -->
+    <div class="w-full bg-cream py-12 sm:py-16 px-6 text-center">
+      <h2 class="font-script text-5xl sm:text-6xl text-espresso mb-8">
+        Countdown
+      </h2>
 
-      <div class="space-y-10">
-        <!-- Mốc 1 -->
-        <div class="relative flex flex-col sm:flex-row sm:items-center">
-          <div class="sm:w-1/2 sm:pr-10 sm:text-right pl-12 sm:pl-0">
-            <p class="text-xs uppercase tracking-widest text-gold font-medium">22 / 01 / 2027 • 17:45</p>
-            <p class="text-[11px] italic text-taupe mt-0.5">(15 tháng 12 năm Bính Ngọ)</p>
-            <h3 class="font-serif text-2xl text-espresso mt-1">Thánh Lễ Hôn phối</h3>
-            <p class="text-sm text-mocha mt-1">Thánh đường Giáo xứ Thánh Linh</p>
-          </div>
-          <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-cream"></div>
-          <div class="sm:w-1/2 sm:pl-10 hidden sm:block"></div>
+      <div class="max-w-sm mx-auto grid grid-cols-4 gap-2 sm:gap-4 items-center">
+        <div>
+          <div id="cd-days" class="font-serif italic text-4xl sm:text-5xl text-espresso leading-none">00</div>
+          <div class="text-[11px] uppercase tracking-[0.18em] text-mocha mt-2.5">Days</div>
         </div>
+        <div>
+          <div id="cd-hours" class="font-serif italic text-4xl sm:text-5xl text-espresso leading-none">00</div>
+          <div class="text-[11px] uppercase tracking-[0.18em] text-mocha mt-2.5">Hours</div>
+        </div>
+        <div>
+          <div id="cd-minutes" class="font-serif italic text-4xl sm:text-5xl text-espresso leading-none">00</div>
+          <div class="text-[11px] uppercase tracking-[0.18em] text-mocha mt-2.5">Minutes</div>
+        </div>
+        <div>
+          <div id="cd-seconds" class="font-serif italic text-4xl sm:text-5xl text-espresso leading-none">00</div>
+          <div class="text-[11px] uppercase tracking-[0.18em] text-mocha mt-2.5">Seconds</div>
+        </div>
+      </div>
+    </div>
 
-        <!-- Mốc 2 -->
-        <div class="relative flex flex-col sm:flex-row sm:items-center">
-          <div class="sm:w-1/2 sm:pr-10 hidden sm:block"></div>
-          <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-cream"></div>
-          <div class="sm:w-1/2 sm:pl-10 pl-12">
-            <p class="text-xs uppercase tracking-widest text-gold font-medium">23 / 01 / 2027 • 07:00</p>
-            <p class="text-[11px] italic text-taupe mt-0.5">(16 tháng 12 năm Bính Ngọ)</p>
-            <h3 class="font-serif text-2xl text-espresso mt-1">Lễ Gia tiên Nhà gái &amp; Rước dâu</h3>
-            <p class="text-sm text-mocha mt-1">Tư gia Nhà gái</p>
+    <!-- Ảnh phía dưới (full chiều ngang) -->
+    <div class="w-full overflow-hidden bg-sand">
+      <img
+        src="images/countdown-2.jpg"
+        alt="Gia Huy & Phương Uyên"
+        class="w-full aspect-[4/3] sm:aspect-[16/10] object-cover object-center block"
+        onerror="this.src='images/album-2.jpg'"
+      />
+    </div>
+  </section>
+
+    <!-- ================= 5. THE LOVE STORY (CHÚ RỂ & CÔ DÂU) ================= -->
+  <section class="w-full bg-cream py-20 px-6 overflow-hidden">
+    <div class="max-w-lg mx-auto">
+      <!-- Tiêu đề -->
+      <div class="text-center mb-14">
+        <h2 class="font-script text-5xl sm:text-6xl text-espresso leading-tight">
+          The love story
+        </h2>
+        <p class="text-sm sm:text-base text-mocha mt-3 leading-relaxed max-w-sm mx-auto">
+          Your presence at our wedding is going to mean the world to us.
+        </p>
+      </div>
+
+      <!-- Chú Rể: Gia Huy (chữ trái, ảnh Polaroid nghiêng phải) -->
+      <div class="grid grid-cols-12 gap-4 sm:gap-6 items-center mb-14">
+        <div class="col-span-5 text-center sm:text-right pr-1 sm:pr-3">
+          <p class="font-script text-3xl sm:text-4xl text-mocha leading-none">
+            Chú Rể
+          </p>
+          <h3 class="font-serif text-lg sm:text-xl tracking-[0.18em] uppercase text-espresso font-medium mt-2">
+            Gia Huy
+          </h3>
+        </div>
+        <div class="col-span-7 flex justify-center">
+          <div class="bg-white p-2.5 sm:p-3 pb-7 sm:pb-8 shadow-[0_14px_32px_rgba(62,54,46,0.12)] rotate-[3deg] w-full max-w-[260px]">
+            <div class="w-full aspect-[4/5] overflow-hidden bg-sand">
+              <img
+                src="images/chu-re.jpg"
+                alt="Chú rể Gia Huy"
+                class="w-full h-full object-cover object-top"
+                onerror="this.src='https://placehold.co/600x750/E5D9C8/7D6F5D?text=chu-re.jpg'"
+              />
+            </div>
           </div>
         </div>
+      </div>
 
-        <!-- Mốc 3 -->
-        <div class="relative flex flex-col sm:flex-row sm:items-center">
-          <div class="sm:w-1/2 sm:pr-10 sm:text-right pl-12 sm:pl-0">
-            <p class="text-xs uppercase tracking-widest text-gold font-medium">23 / 01 / 2027 • 09:00</p>
-            <p class="text-[11px] italic text-taupe mt-0.5">(16 tháng 12 năm Bính Ngọ)</p>
-            <h3 class="font-serif text-2xl text-espresso mt-1">Lễ Gia tiên Nhà trai</h3>
-            <p class="text-sm text-mocha mt-1">Tư gia Nhà trai</p>
+      <!-- Cô Dâu: Phương Uyên (ảnh Polaroid nghiêng trái, chữ phải) -->
+      <div class="grid grid-cols-12 gap-4 sm:gap-6 items-center">
+        <div class="col-span-7 flex justify-center">
+          <div class="bg-white p-2.5 sm:p-3 pb-7 sm:pb-8 shadow-[0_14px_32px_rgba(62,54,46,0.12)] -rotate-[3deg] w-full max-w-[260px]">
+            <div class="w-full aspect-[4/5] overflow-hidden bg-sand">
+              <img
+                src="images/co-dau.jpg"
+                alt="Cô dâu Phương Uyên"
+                class="w-full h-full object-cover object-top"
+                onerror="this.src='https://placehold.co/600x750/E5D9C8/7D6F5D?text=co-dau.jpg'"
+              />
+            </div>
           </div>
-          <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-cream"></div>
-          <div class="sm:w-1/2 sm:pl-10 hidden sm:block"></div>
         </div>
-
-        <!-- Mốc 4 -->
-        <div class="relative flex flex-col sm:flex-row sm:items-center">
-          <div class="sm:w-1/2 sm:pr-10 hidden sm:block"></div>
-          <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-gold ring-4 ring-cream"></div>
-          <div class="sm:w-1/2 sm:pl-10 pl-12">
-            <p class="text-xs uppercase tracking-widest text-gold font-medium">23 / 01 / 2027 • 11:00</p>
-            <p class="text-[11px] italic text-taupe mt-0.5">(16 tháng 12 năm Bính Ngọ)</p>
-            <h3 class="font-serif text-2xl text-espresso mt-1">Tiệc cưới chung vui</h3>
-            <p class="text-sm text-mocha mt-1">Trung tâm Hội nghị Tiệc cưới VICTORY</p>
-          </div>
+        <div class="col-span-5 text-center sm:text-left pl-1 sm:pl-3">
+          <p class="font-script text-3xl sm:text-4xl text-mocha leading-none">
+            Cô Dâu
+          </p>
+          <h3 class="font-serif text-lg sm:text-xl tracking-[0.18em] uppercase text-espresso font-medium mt-2">
+            Phương Uyên
+          </h3>
         </div>
       </div>
     </div>
@@ -584,6 +621,34 @@
       <div class="text-center mb-12">
         <p class="text-xs uppercase tracking-[0.3em] text-taupe mb-2">Trân trọng kính mời</p>
         <h2 class="font-serif text-4xl text-espresso">Thời Gian &amp; Địa Điểm</h2>
+      </div>
+
+            <!-- ================= LỜI MỜI & TÊN KHÁCH MỜI NỔI BẬT ================= -->
+      <div class="text-center mb-14 px-4">
+        <p class="text-sm sm:text-base text-espresso tracking-wide mb-2">
+          Thân mời:
+        </p>
+        <p
+          id="invite-guest-name"
+          class="font-guest text-4xl sm:text-6xl font-semibold text-espresso leading-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.08)]"
+        >
+          Quý Khách
+        </p>
+        <p class="text-sm sm:text-base text-espresso/90 mt-3 mb-9">
+          Tham dự tiệc cưới cùng gia đình chúng tôi !
+        </p>
+
+        <h2 class="font-script text-5xl sm:text-6xl text-espresso leading-none">
+          Gia Huy
+        </h2>
+        <p class="font-serif italic text-3xl sm:text-4xl text-gold my-1.5">
+          &amp;
+        </p>
+        <h2 class="font-script text-5xl sm:text-6xl text-espresso leading-none">
+          Phương Uyên
+        </h2>
+
+        <div class="w-16 h-px bg-gold/60 mx-auto mt-8"></div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -898,6 +963,10 @@
       if (envelopeGuestEl) {
         envelopeGuestEl.textContent = "Kính mời: " + guestNameParam;
         envelopeGuestEl.classList.remove("hidden");
+      }
+      const inviteGuestEl = document.getElementById("invite-guest-name");
+      if (inviteGuestEl) {
+        inviteGuestEl.textContent = guestNameParam;
       }
       if (nameInput && !nameInput.value) {
         nameInput.value = guestNameParam;
